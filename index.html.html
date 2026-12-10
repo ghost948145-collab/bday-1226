@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Purvi 🎂</title>
+<style>
+:root{--bg1:#fff0f5;--bg2:#ffd0e2;--card:#fff;--text:#4a1d33;--accent:#e63e7a;--soft:#fff5f8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#25101d;--bg2:#431531;--card:#3a1a2e;--text:#ffe6ef;--accent:#ff6b9d;--soft:#4a2038;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#25101d;--bg2:#431531;--card:#3a1a2e;--text:#ffe6ef;--accent:#ff6b9d;--soft:#4a2038;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));text-align:center;overflow-x:hidden}
+.wrap{max-width:480px;margin:0 auto;padding:30px 16px 70px}
+h1{font-size:1.8rem;margin:10px 0}
+h2{font-size:1.35rem;margin:34px 0 12px}
+p{line-height:1.65}
+.hide{display:none}
+.lock{font-size:4.5rem;margin:30px 0 6px;cursor:pointer;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.cd{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.cd div{background:var(--card);border-radius:14px;padding:12px 8px;min-width:68px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.cd b{display:block;font-size:1.6rem;color:var(--accent)}
+.cd span{font-size:.75rem;opacity:.8}
+.cake{font-size:5rem;cursor:pointer;margin:8px 0}
+.st{background:var(--card);border-left:6px solid var(--accent);border-radius:14px;padding:14px;margin:12px 0;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.st b{color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.c{background:var(--card);border-radius:16px;min-height:110px;padding:12px;display:flex;align-items:center;justify-content:center;font-size:.9rem;cursor:pointer;border:2px solid transparent;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.c.open{border-color:var(--accent);background:var(--soft)}
+.c .n{font-size:2rem}
+.wish{background:var(--card);border-radius:18px;padding:20px 18px;text-align:left;box-shadow:0 8px 24px rgba(0,0,0,.15);line-height:1.75;white-space:pre-line}
+button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:13px 28px;font-size:1rem;cursor:pointer;font-family:inherit;margin-top:14px}
+.fl{position:fixed;bottom:-30px;font-size:1.6rem;pointer-events:none;animation:up 4s linear forwards;z-index:5}
+@keyframes up{to{transform:translateY(-110vh) rotate(20deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="locked">
+  <p>For Purvi 💌</p>
+  <div class="lock" id="lock">🔒</div>
+  <h1>Kuch special hai…</h1>
+  <p>Ye surprise sirf <b>26 December</b> ko khulega, babu 🎂<br>Tab tak sabr rakhna 😜</p>
+  <div class="cd" id="cd">
+    <div><b id="d">0</b><span>days</span></div>
+    <div><b id="h">0</b><span>hours</span></div>
+    <div><b id="m">0</b><span>min</span></div>
+    <div><b id="s">0</b><span>sec</span></div>
+  </div>
+  <p id="teaser"></p>
+</div>
+
+<div id="open" class="hide">
+  <div class="cake" id="cake">🎂</div>
+  <h1>Happy Birthday, Purvi! 🥳</h1>
+  <p>Tap the cake to blow the candle 🕯️</p>
+
+  <h2>Hamari kahani 🌸</h2>
+  <div class="st"><b>Shuruaat</b><br>Hum pehle friends the. Tab kisne socha tha ki ye “cutie” ek din meri poori zindagi ban jayegi? 🌸</div>
+  <div class="st"><b>Wo din</b><br>Jis din tune kaha “I love you” aur mujhe apna banana chaha, us din mere liye duniya badal gayi 💕</div>
+  <div class="st"><b>Mushkil din</b><br>Kuch din tough the, shayad kisi ki nazar lagi 🧿 par humne ek-dusre ka haath nahi chhoda. Yehi hamari sabse badi jeet hai.</div>
+  <div class="st"><b>Aaj</b><br>Aaj tu ek saal aur badi ho gayi, aur mera pyaar tere liye ek saal aur gehra 💗</div>
+
+  <h2>Tere liye kuch reasons 🥹</h2>
+  <p>Tap karke dekh</p>
+  <div class="grid" id="grid"></div>
+
+  <h2>Meri wish tere liye 🎁</h2>
+  <div class="wish" id="wish"></div>
+  <button id="btn">Send me love back 💗</button>
+</div>
+
+</div>
+<script>
+var TARGET=new Date(2026,11,26,0,0,0).getTime();
+var reasons=[
+["🤝","Tu ladai ke baad bhi mera haath nahi chhodti"],
+["🌞","Tera “I love you so much baby” mera poora din bana deta hai"],
+["😴","Poore din sone ke baad bhi tu sabse cute lagti hai"],
+["🧿","Tu mere liye bhagwan se dua karti hai"],
+["🌱","Tu mujhe ek better insaan banati hai"],
+["👶","Tu papa ban ke bhi sirf meri hai 😂 (babies ki taraf se bhi Happy Birthday!)"]
+];
+var wishText="Happy Birthday, meri babu 🎂\n\nAaj ka din duniya ke liye ek aam tareekh hai, par mere liye ye woh din hai jab is duniya ko sabse pyaari insaan mili.\n\nMeri wish hai ki tere har din mein itni hasi ho ki tu ginti bhool jaaye. Tere sapne ek ke baad ek poore hon. Aur jab bhi tu thak jaaye, koi tera haath pakad le, aur woh main hi hoon, door se hi sahi.\n\nTune mujhe sikhaya ki pyaar sirf feel nahi hota, nibhaaya jaata hai. Har mushkil ke baad bhi tune mera haath thaame rakha, aur main bhi kabhi nahi chhodunga. Ye promise hai.\n\nIs saal tujhe woh sab mile jo tune maanga, aur woh bhi jo tune kabhi maanga hi nahi. Aur jis din hum ek ghar mein honge, us din ka birthday main tere liye sabse special bana dunga.\n\nTu meri zindagi ki sabse khoobsurat wajah hai. Doori sirf kilometers ki hai, dil toh hamesha paas hai.\n\nI love you, babu. Hamesha ♾️🧿\n\n– Pavan 💕";
+var teases=["Sabr ka phal meetha hota hai 🍫","Abhi nahi khulega, babu 😜","Chhup chhup ke mat dekh 🙈","Bas thoda aur wait 🥺"];
+var ti=0;
+function $(i){return document.getElementById(i)}
+function hearts(n){
+  var e=["💗","💕","🎈","🌸","🎉","❤️"];
+  for(var i=0;i<n;i++){
+    var h=document.createElement("div");
+    h.className="fl";
+    h.textContent=e[i%e.length];
+    h.style.left=(Math.random()*90)+"vw";
+    h.style.animationDelay=(Math.random()*1.2)+"s";
+    document.body.appendChild(h);
+    setTimeout(function(x){return function(){x.remove()}}(h),5500);
+  }
+}
+var shown=false;
+function unlock(){
+  if(shown)return;
+  shown=true;
+  $("locked").classList.add("hide");
+  $("open").classList.remove("hide");
+  $("wish").textContent=wishText;
+  hearts(25);
+}
+function tick(){
+  var preview=location.hash==="#preview";
+  var diff=TARGET-Date.now();
+  if(diff<=0||preview){unlock();return;}
+  var s=Math.floor(diff/1000);
+  $("d").textContent=Math.floor(s/86400);
+  $("h").textContent=Math.floor(s%86400/3600);
+  $("m").textContent=Math.floor(s%3600/60);
+  $("s").textContent=s%60;
+}
+tick();
+setInterval(tick,1000);
+window.addEventListener("hashchange",tick);
+$("lock").onclick=function(){$("teaser").textContent=teases[ti++%teases.length]};
+var opened=0;
+reasons.forEach(function(r){
+  var d=document.createElement("div");
+  d.className="c";
+  d.innerHTML='<span class="n">'+r[0]+'</span>';
+  d.onclick=function(){
+    if(d.classList.contains("open"))return;
+    d.classList.add("open");
+    d.textContent=r[1];
+    hearts(4);
+  };
+  $("grid").appendChild(d);
+});
+$("cake").onclick=function(){
+  $("cake").textContent="🎂✨";
+  hearts(30);
+};
+$("btn").onclick=function(){hearts(30)};
+</script>
+</body>
+</html>
